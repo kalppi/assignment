@@ -52,10 +52,10 @@ class PaymentListGenerator
         {
 
             // @TODO: What if the input file is not a Finvoice but TEAPPS or not an invoice at all?
-            $parser = Finvoice;
+            $parser = new Finvoice();
 
             // @TODO: Error handling to finvoices
-            $data = $parser::parse($file);
+            $data = $parser->parse($file);
 
             $payment_list[] = [
                 // @TODO: Fill with actual data

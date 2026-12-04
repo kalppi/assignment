@@ -1,12 +1,12 @@
 <?php
 
-class Finvoice
-{
-    public static function parse($file)
-    {
-        // @TODO: Should somehow parse $file and output object/array or something?
+require_once('InvoiceParser.php');
 
-        return;
+class Finvoice implements InvoiceParser
+{
+    public function parse(string $file): InvoiceDTO
+    {
+        throw new LogicException('Finvoice parsing is not implemented yet.');
     }
 
 }
