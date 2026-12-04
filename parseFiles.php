@@ -1,9 +1,10 @@
 <?php
 
-namespace Fennoa\Assignment;
-require_once('Finvoice.php');
-use Finvoice;
+namespace MegaCorp3000\Payment;
 
+use MegaCorp3000\Invoice\Finvoice;
+
+require_once __DIR__ . '/Finvoice.php';
 /*
 
 */

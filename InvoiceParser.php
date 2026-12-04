@@ -1,6 +1,8 @@
 <?php
 
-require_once('InvoiceDTO.php');
+namespace MegaCorp3000\Invoice;
+
+require_once __DIR__ . '/InvoiceDTO.php';
 
 interface InvoiceParser
 {
