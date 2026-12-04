@@ -25,7 +25,7 @@ class PaymentListGenerator
     public static function run()
     {
         static::readAllFiles();
-        static::parseFiles();
+        $unsupported_files_count = static::parseFiles();
 
         // @TODO Duplicates and sorting
 
@@ -36,6 +36,7 @@ class PaymentListGenerator
 
         echo "Generated {$payments_count} payments.\n";
         echo "Skipped {$duplicates_count} duplicates.\n";
+        echo "Skipped {$unsupported_files_count} unrecognized files.\n";
     }
 
     protected static function readAllFiles()
@@ -47,12 +48,22 @@ class PaymentListGenerator
     {
         // Empty $payment_list
         static::$payment_list = [];
+        $unsupported_files_count = 0;
+        $parsers = [
+            new Finvoice(),
+        ];
 
         foreach (static::$input_files as $file)
         {
+            $parser = \array_find(
+                $parsers,
+                fn ($candidate) => $candidate->supports($file)
+            );
 
-            // @TODO: What if the input file is not a Finvoice but TEAPPS or not an invoice at all?
-            $parser = new Finvoice();
+            if ($parser === null) {
+                $unsupported_files_count++;
+                continue;
+            }
 
             // @TODO: Error handling to finvoices
             $data = $parser->parse($file);
@@ -61,6 +72,8 @@ class PaymentListGenerator
                 // @TODO: Fill with actual data
             ];
         }
+
+        return $unsupported_files_count;
     }
 
     protected static function outputList()
