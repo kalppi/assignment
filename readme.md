@@ -1,3 +1,17 @@
+# Toteutuksesta
+
+## Ajaminen
+
+```bash
+$ php parseFiles.php
+$ cat payments.csv
+```
+
+## Toteutus
+
+Toteutuksessa on käytetty tekoälyä koodin generointiin. Kokonaisen ratkaisun sijasta generoitu vaiheittain, mikä näkyy ilmi commiteista, jos niitä katsoo.
+
+
 # Assignment
 
 1. Read all files from invoices/ -folder
