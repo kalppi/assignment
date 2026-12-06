@@ -33,24 +33,28 @@ class Finvoice implements InvoiceParser
 
     public function parse(string $file): InvoiceDTO
     {
-        $root = XmlElement::fromString($file);
-        if (!$this->isFinvoice($root)) {
-            throw new \InvalidArgumentException('The XML document is not a Finvoice invoice.');
+        try {
+            $root = XmlElement::fromString($file);
+            if (!$this->isFinvoice($root)) {
+                throw new InvoiceParserException('The XML document is not a Finvoice invoice.');
+            }
+
+            $sellerDetails = $this->readSellerPartyDetails($root);
+            $invoiceNumber = $this->readInvoiceDetails($root);
+            $epiDetails = $this->readEpiDetails($root);
+
+            return new InvoiceDTO(
+                supplierBusinessId: $sellerDetails['supplierBusinessId'],
+                supplierName: $sellerDetails['supplierName'],
+                invoiceNumber: $invoiceNumber,
+                bankAccount: $epiDetails['bankAccount'],
+                bankReferenceNumber: $epiDetails['bankReferenceNumber'],
+                paymentSum: $epiDetails['paymentSum'],
+                paymentDate: $epiDetails['paymentDate'],
+            );
+        } catch (\InvalidArgumentException $exception) {
+            throw new InvoiceParserException($exception->getMessage(), 0, $exception);
         }
-
-        $sellerDetails = $this->readSellerPartyDetails($root);
-        $invoiceNumber = $this->readInvoiceDetails($root);
-        $epiDetails = $this->readEpiDetails($root);
-
-        return new InvoiceDTO(
-            supplierBusinessId: $sellerDetails['supplierBusinessId'],
-            supplierName: $sellerDetails['supplierName'],
-            invoiceNumber: $invoiceNumber,
-            bankAccount: $epiDetails['bankAccount'],
-            bankReferenceNumber: $epiDetails['bankReferenceNumber'],
-            paymentSum: $epiDetails['paymentSum'],
-            paymentDate: $epiDetails['paymentDate'],
-        );
     }
 
     /** @return array{supplierBusinessId: string, supplierName: string} */
