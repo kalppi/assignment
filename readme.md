@@ -9,7 +9,7 @@ $ cat payments.csv
 
 ## Toteutus
 
-Toteutuksessa on käytetty tekoälyä koodin generointiin. Kokonaisen ratkaisun sijasta generoitu vaiheittain, mikä näkyy ilmi commiteista, jos niitä katsoo.
+Toteutuksessa on käytetty tekoälyä koodin generointiin. Kokonaisen ratkaisun sijasta generoitu vaiheittain, mikä näkyy ilmi commiteista, jos niitä katsoo (https://github.com/kalppi/assignment).
 
 
 # Assignment
